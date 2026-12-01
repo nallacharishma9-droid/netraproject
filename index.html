@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NETRA - Robot Mission Control</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #07111e;
+    color: #f1f5f9;
+}
+
+/* HEADER */
+header {
+    height: 91px;
+    background: #142238;
+    border: 1px solid #293c55;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 60px;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.logo {
+    width: 53px;
+    height: 55px;
+    background: #2d83e9;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.brand h1 {
+    color: #4897f4;
+    font-size: 36px;
+    letter-spacing: 5px;
+}
+
+.brand p {
+    font-size: 10px;
+    color: #91a9c6;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #b8c9df;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #4296ff;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.online {
+    color: #36d6a6;
+    font-size: 12px;
+}
+
+.online span {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: #36d6a6;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+.clock {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.dispatch {
+    background: #2e83e8;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.dispatch:hover {
+    background: #1768c5;
+}
+
+/* MAIN CONTENT */
+main {
+    max-width: 1490px;
+    margin: auto;
+    padding: 35px 30px;
+}
+
+/* STATISTICS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: #14243a;
+    border: 1px solid #293f5b;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.stat-card h3 {
+    color: #9eb4d1;
+    font-size: 13px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    margin-bottom: 6px;
+}
+
+.stat-card p {
+    color: #91a9c7;
+    font-size: 14px;
+}
+
+/* SECTION TITLE */
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    margin-bottom: 9px;
+}
+
+.section-heading p {
+    color: #91a9c7;
+    font-size: 16px;
+}
+
+.live {
+    background: #103b37;
+    color: #39d6a8;
+    padding: 10px 17px;
+    border-radius: 25px;
+    font-size: 12px;
+}
+
+/* FLEET PANEL */
+.fleet-panel {
+    background: #14243a;
+    border: 1px solid #304761;
+    border-radius: 13px;
+    padding: 25px 23px;
+}
+
+.fleet-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.fleet-top h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.fleet-top p {
+    font-size: 13px;
+    color: #91a9c7;
+}
+
+.search {
+    background: #081525;
+    border: 1px solid #344b65;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    width: 200px;
+    outline: none;
+}
+
+.search:focus {
+    border-color: #348df1;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th {
+    color: #9db5d4;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 12px;
+    border-bottom: 1px solid #30445e;
+}
+
+td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #293d55;
+    font-size: 14px;
+}
+
+tbody tr {
+    cursor: pointer;
+}
+
+tbody tr:hover {
+    background: #1c3552;
+}
+
+.status {
+    color: #37d6a5;
+}
+
+.battery {
+    color: #37d6a5;
+}
+
+.empty-message {
+    text-align: center;
+    color: #91a9c7;
+    padding: 20px;
+    font-size: 16px;
+}
+
+/* ROVER DETAILS */
+.details {
+    display: none;
+    margin-top: 20px;
+    background: #0c1a2c;
+    border: 1px solid #304761;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.details h3 {
+    margin-bottom: 15px;
+}
+
+.details p {
+    color: #9db5d4;
+    margin: 8px 0;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    header {
+        padding: 15px 20px;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header-right {
+        flex-wrap: wrap;
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    .header-right {
+        justify-content: center;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 20px 12px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .fleet-top {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .fleet-panel {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 650px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <div class="logo-section">
+        <div class="logo">N</div>
+
+        <div class="brand">
+            <h1>NETRA</h1>
+            <p>ROBOT MISSION CONTROL</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#">Dashboard</a>
+        <a href="#">Fleet</a>
+        <a href="#">Telemetry</a>
+        <a href="#">Alerts</a>
+    </nav>
+
+    <div class="header-right">
+        <div class="online">
+            <span></span>SYSTEM ONLINE
+        </div>
+
+        <div class="clock" id="clock">00:00:00 pm</div>
+
+        <button class="dispatch" onclick="dispatchMission()">
+            + Dispatch Mission
+        </button>
+    </div>
+
+</header>
+
+<!-- MAIN -->
+<main>
+
+    <!-- STATISTICS -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>ROVERS ONLINE</h3>
+            <h2>6 / 6</h2>
+            <p>Active rover units</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>AVERAGE BATTERY</h3>
+            <h2>76%</h2>
+            <p>Fleet battery level</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>OPEN ALERTS</h3>
+            <h2>0</h2>
+            <p>Requires attention</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>DISTANCE TODAY</h3>
+            <h2>13.6 km</h2>
+            <p>Total simulated distance</p>
+        </div>
+
+    </section>
+
+    <!-- FLEET OVERVIEW -->
+    <section>
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Fleet Overview</h2>
+                <p>Monitor all campus rover activities.</p>
+            </div>
+
+            <div class="live">● LIVE MONITORING</div>
+
+        </div>
+
+        <!-- FLEET MANAGEMENT -->
+        <div class="fleet-panel">
+
+            <div class="fleet-top">
+
+                <div>
+                    <h3>Fleet Management</h3>
+                    <p>Campus rover information</p>
+                </div>
+
+                <input
+                    type="text"
+                    class="search"
+                    id="searchInput"
+                    placeholder="Search rover or zone..."
+                    onkeyup="searchRovers()"
+                >
+
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Rover ID</th>
+                        <th>Zone</th>
+                        <th>Status</th>
+                        <th>Battery</th>
+                        <th>Temperature</th>
+                        <th>Sonar Distance</th>
+                        <th>Speed</th>
+                    </tr>
+                </thead>
+
+                <tbody id="roverTable">
+
+                    <tr>
+                        <td colspan="7" class="empty-message">
+                            Select a rover row to view its sensor readings and telemetry history.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <!-- SELECTED ROVER DETAILS -->
+            <div class="details" id="roverDetails">
+                <h3>Rover Telemetry</h3>
+                <p id="roverInfo"></p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+// CLOCK
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString("en-US");
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+
+// SAMPLE ROVER DATA
+const rovers = [
+    {
+        id: "NETRA-01",
+        zone: "North Campus",
+        status: "Online",
+        battery: 85,
+        temperature: "32°C",
+        sonar: "120 cm",
+        speed: "2.5 m/s"
+    },
+    {
+        id: "NETRA-02",
+        zone: "South Campus",
+        status: "Online",
+        battery: 78,
+        temperature: "30°C",
+        sonar: "105 cm",
+        speed: "2.2 m/s"
+    },
+    {
+        id: "NETRA-03",
+        zone: "Library Zone",
+        status: "Online",
+        battery: 72,
+        temperature: "31°C",
+        sonar: "98 cm",
+        speed: "1.8 m/s"
+    },
+    {
+        id: "NETRA-04",
+        zone: "Parking Area",
+        status: "Online",
+        battery: 80,
+        temperature: "29°C",
+        sonar: "150 cm",
+        speed: "2.8 m/s"
+    },
+    {
+        id: "NETRA-05",
+        zone: "Main Block",
+        status: "Online",
+        battery: 69,
+        temperature: "33°C",
+        sonar: "110 cm",
+        speed: "2.0 m/s"
+    },
+    {
+        id: "NETRA-06",
+        zone: "Garden Area",
+        status: "Online",
+        battery: 72,
+        temperature: "30°C",
+        sonar: "130 cm",
+        speed: "2.4 m/s"
+    }
+];
+
+
+// DISPLAY ROVERS
+function displayRovers(data) {
+
+    const table = document.getElementById("roverTable");
+
+    table.innerHTML = "";
+
+    if (data.length === 0) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty-message">
+                    No matching rover found.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    data.forEach(rover => {
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${rover.id}</td>
+            <td>${rover.zone}</td>
+            <td class="status">● ${rover.status}</td>
+            <td class="battery">${rover.battery}%</td>
+            <td>${rover.temperature}</td>
+            <td>${rover.sonar}</td>
+            <td>${rover.speed}</td>
+        `;
+
+        row.onclick = () => showDetails(rover);
+
+        table.appendChild(row);
+    });
+}
+
+
+// SEARCH ROVERS
+function searchRovers() {
+
+    const search = document
+        .getElementById("searchInput")
+        .value.toLowerCase();
+
+    const filtered = rovers.filter(rover =>
+        rover.id.toLowerCase().includes(search) ||
+        rover.zone.toLowerCase().includes(search)
+    );
+
+    displayRovers(filtered);
+}
+
+
+// SHOW ROVER DETAILS
+function showDetails(rover) {
+
+    const details = document.getElementById("roverDetails");
+
+    details.style.display = "block";
+
+    document.getElementById("roverInfo").innerHTML = `
+        Rover ID: ${rover.id}<br><br>
+        Zone: ${rover.zone}<br><br>
+        Status: ${rover.status}<br><br>
+        Battery: ${rover.battery}%<br><br>
+        Temperature: ${rover.temperature}<br><br>
+        Sonar Distance: ${rover.sonar}<br><br>
+        Speed: ${rover.speed}
+    `;
+}
+
+
+// DISPATCH MISSION
+function dispatchMission() {
+
+    alert("Mission dispatch interface opened!");
+
+}
+
+
+// INITIALIZE
+displayRovers(rovers);
+
+</script>
+
+</body>
+</html>
